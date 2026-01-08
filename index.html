@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering 4-Stroke Engine | Interactive Learning</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --accent: #2ed573;
+            --dark: #1e272e;
+            --light: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header & Hero --- */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1590528732193-864d9ba8f7ea?auto=format&fit=crop&q=80&w=1600') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+
+        h1 { font-size: 3.5rem; color: var(--primary); text-transform: uppercase; letter-spacing: 4px; margin-bottom: 20px; }
+        .hero-desc { max-width: 600px; font-size: 1.1rem; opacity: 0.8; margin-bottom: 30px; }
+
+        /* --- Sections --- */
+        section { padding: 100px 10%; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .section-title { font-size: 2.5rem; margin-bottom: 50px; text-align: center; position: relative; }
+        .section-title::after { content: ''; width: 80px; height: 4px; background: var(--primary); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        /* --- Komponen Grid --- */
+        .component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .comp-card { background: var(--glass); padding: 30px; border-radius: 20px; border-left: 5px solid var(--primary); transition: 0.3s; }
+        .comp-card:hover { background: rgba(255,255,255,0.1); transform: scale(1.02); }
+        .comp-card h3 { color: var(--accent); margin-bottom: 15px; }
+
+        /* --- Engine Simulation --- */
+        .sim-container { display: flex; flex-wrap: wrap; gap: 50px; align-items: center; justify-content: center; }
+        .cylinder-box { 
+            width: 180px; height: 300px; border: 8px solid #555; position: relative; 
+            border-radius: 0 0 30px 30px; background: #111; overflow: hidden;
+        }
+        .piston {
+            width: 100%; height: 100px; background: linear-gradient(#95a5a6, #2c3e50);
+            position: absolute; bottom: 0; left: 0; transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+        .spark { 
+            width: 50px; height: 50px; background: radial-gradient(circle, #fff, #f1c40f, transparent); 
+            border-radius: 50%; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+            display: none; filter: blur(10px);
+        }
+
+        /* --- Quiz Section --- */
+        .quiz-container { max-width: 800px; margin: 0 auto; background: var(--glass); padding: 40px; border-radius: 20px; }
+        .question { margin-bottom: 30px; display: none; }
+        .question.active { display: block; animation: fadeIn 0.5s; }
+        .option { 
+            display: block; width: 100%; padding: 15px; margin: 10px 0; background: #3e4451; 
+            border: none; border-radius: 10px; color: white; cursor: pointer; text-align: left; transition: 0.3s;
+        }
+        .option:hover { background: var(--primary); }
+        #quiz-result { text-align: center; font-size: 1.5rem; display: none; }
+
+        /* --- Buttons --- */
+        .btn { padding: 15px 40px; background: var(--primary); color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; text-decoration: none; }
+        .btn:hover { opacity: 0.8; box-shadow: 0 0 20px var(--primary); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        footer { padding: 40px; text-align: center; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>4-STROKE ENGINE</h1>
+        <p class="hero-desc">Panduan komprehensif memahami mekanisme pembakaran internal yang menjadi jantung penggerak otomotif dunia.</p>
+        <a href="#materi" class="btn">Mulai Belajar</a>
+    </header>
+
+    <section id="materi">
+        <h2 class="section-title">Komponen & Fungsi Utama</h2>
+        <p style="text-align: center; margin-bottom: 40px;">Mesin 4 langkah bekerja melalui koordinasi presisi dari komponen-komponen berikut:</p>
+        
+        <div class="component-grid">
+            <div class="comp-card">
+                <h3>1. Piston (Torak)</h3>
+                <p>Komponen utama yang bergerak naik turun di dalam silinder. Fungsinya mengubah energi ekspansi pembakaran menjadi gerakan linear yang kemudian diteruskan ke poros engkol.</p>
+            </div>
+            <div class="comp-card">
+                <h3>2. Poros Engkol (Crankshaft)</h3>
+                <p>Bagian yang berfungsi mengubah gerak naik turun piston menjadi gerak putar. Gerakan putar inilah yang akhirnya diteruskan ke sistem transmisi untuk menggerakkan roda.</p>
+            </div>
+            <div class="comp-card">
+                <h3>3. Katup (Valves)</h3>
+                <p>Terdiri dari katup masuk (Inlet) dan katup buang (Exhaust). Berfungsi mengatur kapan campuran bahan bakar masuk dan kapan gas sisa pembakaran harus keluar.</p>
+            </div>
+            <div class="comp-card">
+                <h3>4. Busi (Spark Plug)</h3>
+                <p>Berfungsi memercikkan bunga api listrik di dalam ruang bakar untuk memicu ledakan campuran bensin dan udara pada akhir langkah kompresi.</p>
+            </div>
+            <div class="comp-card">
+                <h3>5. Ring Piston</h3>
+                <p>Menjaga kerapatan antara piston dan dinding silinder agar tidak terjadi kebocoran kompresi serta mencegah oli mesin masuk ke ruang bakar.</p>
+            </div>
+            <div class="comp-card">
+                <h3>6. Blok Silinder</h3>
+                <p>Wadah atau rumah tempat piston bekerja. Bagian ini harus tahan panas dan tekanan tinggi karena menjadi lokasi terjadinya ledakan pembakaran.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="simulasi">
+        <h2 class="section-title">Simulasi 4 Langkah Kerja</h2>
+        <div class="sim-container">
+            <div class="cylinder-box">
+                <div class="spark" id="spark-effect"></div>
+                <div class="piston" id="piston-block">PISTON</div>
+            </div>
+            <div style="max-width: 400px;">
+                <h3 id="step-title" style="color: var(--primary);">Menyiapkan Mesin...</h3>
+                <p id="step-desc">Teknologi internal combustion engine menggunakan siklus Otto.</p>
+                <div style="margin-top: 20px; font-family: 'Roboto Mono'; background: #000; padding: 10px; border-radius: 5px;">
+                    STATUS: <span id="engine-status">OFF</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Video Pembelajaran</h2>
+        <div style="display: flex; justify-content: center;">
+            <iframe width="854" height="480" src="https://www.youtube.com/embed/eJv4dG__UPo" style="border-radius: 20px; border: 5px solid var(--glass);" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section id="kuis">
+        <h2 class="section-title">Kuis Pemahaman (5 Soal)</h2>
+        <div class="quiz-container" id="quiz-box">
+            <div class="question active" id="q1">
+                <p><strong>Soal 1:</strong> Apa yang terjadi pada posisi katup saat Langkah Kompresi?</p>
+                <button class="option" onclick="nextQuestion(1, false)">Katup Masuk Terbuka</button>
+                <button class="option" onclick="nextQuestion(1, true)">Kedua Katup Tertutup Rapat</button>
+                <button class="option" onclick="nextQuestion(1, false)">Katup Buang Terbuka</button>
+            </div>
+            <div class="question" id="q2">
+                <p><strong>Soal 2:</strong> Berapa kali poros engkol berputar dalam satu siklus lengkap mesin 4 tak?</p>
+                <button class="option" onclick="nextQuestion(2, false)">1 Kali Putaran</button>
+                <button class="option" onclick="nextQuestion(2, true)">2 Kali Putaran</button>
+                <button class="option" onclick="nextQuestion(2, false)">4 Kali Putaran</button>
+            </div>
+            <div class="question" id="q3">
+                <p><strong>Soal 3:</strong> Langkah manakah yang menghasilkan tenaga untuk memutar mesin?</p>
+                <button class="option" onclick="nextQuestion(3, false)">Langkah Hisap</button>
+                <button class="option" onclick="nextQuestion(3, true)">Langkah Usaha</button>
+                <button class="option" onclick="nextQuestion(3, false)">Langkah Kompresi</button>
+            </div>
+            <div class="question" id="q4">
+                <p><strong>Soal 4:</strong> Apa fungsi utama dari Ring Piston?</p>
+                <button class="option" onclick="nextQuestion(4, true)">Mencegah kebocoran kompresi</button>
+                <button class="option" onclick="nextQuestion(4, false)">Memercikkan api</button>
+                <button class="option" onclick="nextQuestion(4, false)">Mengatur bahan bakar</button>
+            </div>
+            <div class="question" id="q5">
+                <p><strong>Soal 5:</strong> Komponen yang mengubah gerak linear piston menjadi gerak rotasi adalah...</p>
+                <button class="option" onclick="nextQuestion(5, false)">Noken As (Camshaft)</button>
+                <button class="option" onclick="nextQuestion(5, false)">Katup</button>
+                <button class="option" onclick="nextQuestion(5, true)">Poros Engkol (Crankshaft)</button>
+            </div>
+
+            <div id="quiz-result">
+                <h3>Kuis Selesai!</h3>
+                <p id="score-text"></p>
+                <button class="btn" onclick="location.reload()" style="margin-top: 20px;">Ulangi Materi</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Engine Mastery Interactive. Teknologi Mesin Kendaraan.</p>
+    </footer>
+
+    <script>
+        // ANIMASI MESIN
+        const piston = document.getElementById('piston-block');
+        const spark = document.getElementById('spark-effect');
+        const title = document.getElementById('step-title');
+        const desc = document.getElementById('step-desc');
+        const status = document.getElementById('engine-status');
+
+        const steps = [
+            { t: "1. LANGKAH HISAP", d: "Piston bergerak dari TMA ke TMB. Katup masuk terbuka, menghisap campuran udara dan bensin ke dalam ruang bakar.", p: "20px", s: false },
+            { t: "2. LANGKAH KOMPRESI", d: "Piston bergerak naik menekan gas. Suhu dan tekanan meningkat drastis agar gas mudah terbakar.", p: "180px", s: false },
+            { t: "3. LANGKAH USAHA", d: "Busi memercik! Terjadi ledakan yang mendorong piston turun dengan kekuatan besar menghasilkan tenaga.", p: "20px", s: true },
+            { t: "4. LANGKAH BUANG", d: "Piston naik kembali untuk mendorong gas sisa pembakaran keluar melalui katup buang yang terbuka.", p: "180px", s: false }
+        ];
+
+        let currentStep = 0;
+        setInterval(() => {
+            const step = steps[currentStep];
+            piston.style.bottom = step.p;
+            title.innerText = step.t;
+            desc.innerText = step.d;
+            status.innerText = "RUNNING";
+            status.style.color = "#2ed573";
+
+            if(step.s) {
+                setTimeout(() => { spark.style.display = 'block'; }, 400);
+                setTimeout(() => { spark.style.display = 'none'; }, 700);
+            }
+
+            currentStep = (currentStep + 1) % 4;
+        }, 2000);
+
+        // LOGIKA KUIS
+        let score = 0;
+        function nextQuestion(currentNum, isCorrect) {
+            if(isCorrect) score++;
+            
+            document.getElementById(`q${currentNum}`).classList.remove('active');
+            
+            if(currentNum < 5) {
+                document.getElementById(`q${currentNum + 1}`).classList.add('active');
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const resultBox = document.getElementById('quiz-result');
+            const scoreText = document.getElementById('score-text');
+            resultBox.style.display = 'block';
+            scoreText.innerText = `Skor Anda: ${score} / 5`;
+        }
+    </script>
+</body>
+</html>
